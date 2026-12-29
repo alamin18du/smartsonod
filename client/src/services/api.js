@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const API_BASE_URL = 'http://localhost:5000/api';
+const API_BASE_URL = process.env.REACT_APP_API_URL || '/api';
 
 const authAPI = {
   register: (userData) => axios.post(`${API_BASE_URL}/auth/register`, userData),
@@ -16,16 +16,8 @@ const certificateAPI = {
     axios.get(`${API_BASE_URL}/certificates/my-certificates`, {
       headers: { 'Authorization': `Bearer ${token}` }
     }),
-  getCertificate: (id) => axios.get(`${API_BASE_URL}/certificates/${id}`)
-};
-
-const paymentAPI = {
-  createPaymentIntent: (token, certificateId) =>
-    axios.post(`${API_BASE_URL}/payments/create-payment-intent`, { certificateId }, {
-      headers: { 'Authorization': `Bearer ${token}` }
-    }),
-  confirmPayment: (token, paymentData) =>
-    axios.post(`${API_BASE_URL}/payments/confirm-payment`, paymentData, {
+  getCertificate: (token, id) =>
+    axios.get(`${API_BASE_URL}/certificates/${id}`, {
       headers: { 'Authorization': `Bearer ${token}` }
     })
 };
@@ -43,10 +35,14 @@ const adminAPI = {
     axios.put(`${API_BASE_URL}/admin/certificate/${id}/reject`, { notes }, {
       headers: { 'Authorization': `Bearer ${token}` }
     }),
+  markPaid: (token, id, receiptNumber) =>
+    axios.put(`${API_BASE_URL}/admin/certificate/${id}/mark-paid`, { receiptNumber }, {
+      headers: { 'Authorization': `Bearer ${token}` }
+    }),
   getStats: (token) =>
     axios.get(`${API_BASE_URL}/admin/stats`, {
       headers: { 'Authorization': `Bearer ${token}` }
     })
 };
 
-export { authAPI, certificateAPI, paymentAPI, adminAPI };
+export { authAPI, certificateAPI, adminAPI };

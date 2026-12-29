@@ -6,7 +6,8 @@ function Home() {
     <>
       <section className="hero">
         <div className="container">
-          <h1>🎉 SmartSonod - ডিজিটাল সনদ সেবা</h1>
+          <h1>SmartSonod - ডিজিটাল সনদ সেবা</h1>
+          <p><strong>ঢালজোড়া ইউনিয়ন পরিষদ, কালিয়াকৈর, গাজীপুর</strong></p>
           <p>আপনার সনদ আবেদন করুন এবং ডিজিটালভাবে পান</p>
           <div>
             <Link to="/register" className="btn btn-primary">নিবন্ধন করুন</Link>
@@ -21,19 +22,11 @@ function Home() {
           <div className="grid">
             <div className="card">
               <h3>👶 জন্ম নিবন্ধন সনদ</h3>
-              <p>আপনার জন্মের তথ্য যাচাই করে ডিজিটাল সনদ পান। মূল্য: ৫০০ টাকা</p>
+              <p>আপনার জন্মের তথ্য যাচাই করে ডিজিটাল সনদ পান। মূল্য: ৫০ টাকা</p>
             </div>
             <div className="card">
               <h3>⚱️ মৃত্যু নিবন্ধন সনদ</h3>
-              <p>মৃত্যু নিবন্ধনের জন্য অনলাইন আবেদন করুন। মূল্য: ৫০০ টাকা</p>
-            </div>
-            <div className="card">
-              <h3>💍 বিবাহ নিবন্ধন সনদ</h3>
-              <p>বিবাহ নিবন্ধনের সনদ পান সহজেই। মূল্য: ৬০০ টাকা</p>
-            </div>
-            <div className="card">
-              <h3>📚 শিক্ষাগত সনদ</h3>
-              <p>স্কুল/কলেজের শিক্ষাগত প্রমাণপত্র পান। মূল্য: ৪০০ টাকা</p>
+              <p>মৃত্যু নিবন্ধনের জন্য অনলাইন আবেদন করুন। মূল্য: ৫০ টাকা</p>
             </div>
             <div className="card">
               <h3>✅ চরিত্র সনদ</h3>
@@ -59,8 +52,8 @@ function Home() {
             </div>
             <div style={{ textAlign: 'center' }}>
               <h3 style={{ fontSize: '3rem', color: '#667eea' }}>3️⃣</h3>
-              <h4>পেমেন্ট করুন</h4>
-              <p>অনলাইনে নিরাপদে পেমেন্ট সম্পন্ন করুন</p>
+              <h4>ফি জমা দিন</h4>
+              <p>ইউনিয়ন পরিষদ কার্যালয়ে সরাসরি ফি জমা দিয়ে রসিদ নিন</p>
             </div>
             <div style={{ textAlign: 'center' }}>
               <h3 style={{ fontSize: '3rem', color: '#667eea' }}>4️⃣</h3>

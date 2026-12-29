@@ -7,19 +7,15 @@ const paymentSchema = new mongoose.Schema({
   currency: { type: String, default: 'BDT' },
   paymentMethod: {
     type: String,
-    enum: ['স্ট্রাইপ', 'বিকাশ', 'নগদ', 'রকেট'],
+    enum: ['পরিষদে জমা'],
     required: true
   },
-  transactionId: { type: String, unique: true },
+  receiptNumber: { type: String, required: true, unique: true },
+  receivedBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
   status: {
     type: String,
     enum: ['অপেক্ষা', 'সফল', 'ব্যর্থ', 'রিফান্ড করা হয়েছে'],
     default: 'অপেক্ষা'
-  },
-  paymentDetails: {
-    cardLast4: String,
-    bankName: String,
-    reference: String
   },
   createdAt: { type: Date, default: Date.now },
   updatedAt: { type: Date, default: Date.now },

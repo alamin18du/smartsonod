@@ -18,14 +18,6 @@ function ApplyCertificate() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
-  const certificatePrices = {
-    'জন্ম': 500,
-    'মৃত্যু': 500,
-    'বিবাহ': 600,
-    'শিক্ষাগত': 400,
-    'চরিত্র': 300
-  };
-
   const handleChange = (e) => {
     setFormData({
       ...formData,
@@ -39,7 +31,7 @@ function ApplyCertificate() {
     setError('');
 
     try {
-      const response = await certificateAPI.apply(token, {
+      await certificateAPI.apply(token, {
         certificateType,
         data: formData
       });
@@ -63,10 +55,8 @@ function ApplyCertificate() {
               <label>সনদের ধরন</label>
               <select value={certificateType} onChange={(e) => setCertificateType(e.target.value)} required>
                 <option value="">নির্বাচন করুন</option>
-                <option value="জন্ম">👶 জন্ম নিবন্ধন (৫০০ টাকা)</option>
-                <option value="মৃত্যু">⚱️ মৃত্যু নিবন্ধন (৫০০ টাকা)</option>
-                <option value="বিবাহ">💍 বিবাহ নিবন্ধন (৬০০ টাকা)</option>
-                <option value="শিক্ষাগত">📚 শিক্ষাগত সনদ (৪০০ টাকা)</option>
+                <option value="জন্ম">👶 জন্ম নিবন্ধন (৫০ টাকা)</option>
+                <option value="মৃত্যু">⚱️ মৃত্যু নিবন্ধন (৫০ টাকা)</option>
                 <option value="চরিত্র">✅ চরিত্র সনদ (৩০০ টাকা)</option>
               </select>
             </div>
@@ -98,6 +88,7 @@ function ApplyCertificate() {
               <label>অতিরিক্ত তথ্য</label>
               <textarea name="additionalInfo" value={formData.additionalInfo} onChange={handleChange} rows="4"></textarea>
             </div>
+            <p style={{ marginBottom: '1rem' }}>আবেদনের পর ইউনিয়ন পরিষদ কার্যালয়ে সরাসরি ফি জমা দিতে হবে।</p>
             <button type="submit" className="btn btn-primary" style={{ width: '100%' }} disabled={loading}>
               {loading ? 'প্রক্রিয়াধীন...' : 'আবেদন করুন'}
             </button>
