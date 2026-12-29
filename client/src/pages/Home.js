@@ -52,8 +52,8 @@ function Home() {
             </div>
             <div style={{ textAlign: 'center' }}>
               <h3 style={{ fontSize: '3rem', color: '#667eea' }}>3️⃣</h3>
-              <h4>পেমেন্ট করুন</h4>
-              <p>অনলাইনে নিরাপদে পেমেন্ট সম্পন্ন করুন</p>
+              <h4>ফি জমা দিন</h4>
+              <p>ইউনিয়ন পরিষদ কার্যালয়ে সরাসরি ফি জমা দিয়ে রসিদ নিন</p>
             </div>
             <div style={{ textAlign: 'center' }}>
               <h3 style={{ fontSize: '3rem', color: '#667eea' }}>4️⃣</h3>

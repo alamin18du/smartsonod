@@ -88,6 +88,7 @@ function ApplyCertificate() {
               <label>অতিরিক্ত তথ্য</label>
               <textarea name="additionalInfo" value={formData.additionalInfo} onChange={handleChange} rows="4"></textarea>
             </div>
+            <p style={{ marginBottom: '1rem' }}>আবেদনের পর ইউনিয়ন পরিষদ কার্যালয়ে সরাসরি ফি জমা দিতে হবে।</p>
             <button type="submit" className="btn btn-primary" style={{ width: '100%' }} disabled={loading}>
               {loading ? 'প্রক্রিয়াধীন...' : 'আবেদন করুন'}
             </button>

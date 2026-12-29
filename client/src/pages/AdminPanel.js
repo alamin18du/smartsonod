@@ -39,6 +39,18 @@ function AdminPanel() {
     }
   };
 
+  const handleMarkPaid = async (id) => {
+    const receiptNumber = window.prompt('পরিষদের রসিদ নম্বর লিখুন');
+    if (!receiptNumber?.trim()) return;
+    try {
+      await adminAPI.markPaid(token, id, receiptNumber.trim());
+      setCertificates(certificates.map(c => c._id === id ? { ...c, paymentStatus: 'সম্পন্ন' } : c));
+      alert('ফি জমা হয়েছে!');
+    } catch (error) {
+      alert(error.response?.data?.error || 'ত্রুটি');
+    }
+  };
+
   const handleReject = async (id) => {
     try {
       await adminAPI.rejectCertificate(token, id, notes);
@@ -86,7 +98,11 @@ function AdminPanel() {
               <p><strong>ইমেইল:</strong> {cert.userId?.email}</p>
               <p><strong>ফোন:</strong> {cert.userId?.phone}</p>
               <p><strong>স্ট্যাটাস:</strong> {cert.status}</p>
-              <p><strong>পেমেন্ট:</strong> {cert.paymentStatus}</p>
+              <p><strong>আবেদন নম্বর:</strong> {cert.certificateNumber}</p>
+              <p><strong>ফি:</strong> {cert.paymentAmount} টাকা ({cert.paymentStatus})</p>
+              {cert.paymentStatus === 'অপেক্ষা' && cert.status !== 'বাতিল করা হয়েছে' && (
+                <button onClick={() => handleMarkPaid(cert._id)} className="btn btn-primary" style={{ marginRight: '0.5rem' }}>ফি জমা হয়েছে</button>
+              )}
               {cert.status === 'আবেদন' && (
                 <>
                   <button onClick={() => setSelectedCert(cert._id)} className="btn btn-success" style={{ marginRight: '0.5rem' }}>বিস্তারিত</button>

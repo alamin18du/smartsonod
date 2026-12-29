@@ -22,17 +22,6 @@ const certificateAPI = {
     })
 };
 
-const paymentAPI = {
-  createPaymentIntent: (token, certificateId) =>
-    axios.post(`${API_BASE_URL}/payments/create-payment-intent`, { certificateId }, {
-      headers: { 'Authorization': `Bearer ${token}` }
-    }),
-  confirmPayment: (token, paymentData) =>
-    axios.post(`${API_BASE_URL}/payments/confirm-payment`, paymentData, {
-      headers: { 'Authorization': `Bearer ${token}` }
-    })
-};
-
 const adminAPI = {
   getAllCertificates: (token) =>
     axios.get(`${API_BASE_URL}/admin/certificates`, {
@@ -46,10 +35,14 @@ const adminAPI = {
     axios.put(`${API_BASE_URL}/admin/certificate/${id}/reject`, { notes }, {
       headers: { 'Authorization': `Bearer ${token}` }
     }),
+  markPaid: (token, id, receiptNumber) =>
+    axios.put(`${API_BASE_URL}/admin/certificate/${id}/mark-paid`, { receiptNumber }, {
+      headers: { 'Authorization': `Bearer ${token}` }
+    }),
   getStats: (token) =>
     axios.get(`${API_BASE_URL}/admin/stats`, {
       headers: { 'Authorization': `Bearer ${token}` }
     })
 };
 
-export { authAPI, certificateAPI, paymentAPI, adminAPI };
+export { authAPI, certificateAPI, adminAPI };

@@ -1,6 +1,7 @@
 const express = require('express');
 const Certificate = require('../models/Certificate');
 const User = require('../models/User');
+const FEES = require('../fees');
 const { verifyToken } = require('../middleware/auth');
 
 const router = express.Router();
@@ -14,6 +15,7 @@ router.post('/apply', verifyToken, async (req, res) => {
       userId: req.user.id,
       certificateType,
       data,
+      paymentAmount: FEES[certificateType],
       certificateNumber: 'CERT-' + Date.now()
     });
 

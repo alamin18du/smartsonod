@@ -14,7 +14,7 @@ SmartSonod হল একটি সম্পূর্ণ অনলাইন স�
 - ✅ নিজস্ব প্রোফাইল ব্যবস্থাপনা
 - ✅ সনদ আবেদন ফর্ম
 - ✅ আবেদনের অবস্থা ট্র্যাক করা
-- ✅ অনলাইন পেমেন্ট (Stripe)
+- ✅ ইউনিয়ন পরিষদে সরাসরি ফি জমা
 - ✅ ডাউনলোডযোগ্য ডিজিটাল সনদ
 - ✅ ইমেইল বিজ্ঞপ্তি
 
@@ -31,7 +31,6 @@ SmartSonod হল একটি সম্পূর্ণ অনলাইন স�
 - Node.js + Express.js
 - MongoDB (Mongoose)
 - JWT Authentication
-- Stripe Payment Gateway
 
 ### ফ্রন্টএন্ড
 - React.js
@@ -65,7 +64,6 @@ cp .env.example .env
 PORT=5000
 MONGO_URI=mongodb://localhost:27017/smartsonod
 JWT_SECRET=your_secret_key
-STRIPE_SECRET_KEY=your_stripe_key
 ```
 
 4. **সার্ভার চালান**
@@ -91,14 +89,11 @@ npm start
 - `GET /api/certificates/my-certificates` - আমার সনদ
 - `GET /api/certificates/:id` - সনদ বিস্তারিত
 
-### পেমেন্ট
-- `POST /api/payments/create-payment-intent` - পেমেন্ট উদ্দেশ্য তৈরি
-- `POST /api/payments/confirm-payment` - পেমেন্ট নিশ্চিত করুন
-
 ### প্রশাসক
 - `GET /api/admin/certificates` - সকল আবেদন
 - `PUT /api/admin/certificate/:id/approve` - আবেদন অনুমোদন
 - `PUT /api/admin/certificate/:id/reject` - আবেদন বাতিল
+- `PUT /api/admin/certificate/:id/mark-paid` - ফি জমা নথিভুক্ত (রসিদ নম্বরসহ)
 - `GET /api/admin/stats` - ড্যাশবোর্ড পরিসংখ্যান
 
 ## ফাইল স্ট্রাকচার

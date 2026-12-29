@@ -52,8 +52,11 @@ function Dashboard() {
               <div key={cert._id} className="card">
                 <h3>{cert.certificateType}</h3>
                 <p><strong>স্ট্যাটাস:</strong> <span style={{ color: getStatusColor(cert.status) }}>{cert.status}</span></p>
-                <p><strong>পেমেন্ট:</strong> {cert.paymentStatus}</p>
-                <p><strong>সনদ নম্বর:</strong> {cert.certificateNumber}</p>
+                <p><strong>ফি:</strong> {cert.paymentAmount} টাকা ({cert.paymentStatus})</p>
+                {cert.paymentStatus === 'অপেক্ষা' && cert.status !== 'বাতিল করা হয়েছে' && (
+                  <p>ঢালজোড়া ইউনিয়ন পরিষদ কার্যালয়ে ফি জমা দিয়ে রসিদ নিন। নিচের নম্বরটি সঙ্গে আনুন।</p>
+                )}
+                <p><strong>আবেদন নম্বর:</strong> {cert.certificateNumber}</p>
                 <p><strong>আবেদনের তারিখ:</strong> {new Date(cert.createdAt).toLocaleDateString('bn-BD')}</p>
               </div>
             ))}

@@ -4,7 +4,6 @@ const cors = require('cors');
 
 const authRoutes = require('./routes/auth');
 const certificateRoutes = require('./routes/certificates');
-const paymentRoutes = require('./routes/payments');
 const adminRoutes = require('./routes/admin');
 
 const app = express();
@@ -46,7 +45,6 @@ app.use('/api', async (req, res, next) => {
 
 app.use('/api/auth', authRoutes);
 app.use('/api/certificates', certificateRoutes);
-app.use('/api/payments', paymentRoutes);
 app.use('/api/admin', adminRoutes);
 
 app.use((err, req, res, next) => {
