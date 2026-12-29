@@ -7,8 +7,8 @@ const { verifyToken } = require('../middleware/auth');
 const router = express.Router();
 
 const CERTIFICATE_PRICES = {
-  'জন্ম': 500,
-  'মৃত্যু': 500,
+  'জন্ম': 50,
+  'মৃত্যু': 50,
   'চরিত্র': 300
 };
 
