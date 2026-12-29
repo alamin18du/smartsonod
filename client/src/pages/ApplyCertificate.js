@@ -57,8 +57,6 @@ function ApplyCertificate() {
                 <option value="">নির্বাচন করুন</option>
                 <option value="জন্ম">👶 জন্ম নিবন্ধন (৫০০ টাকা)</option>
                 <option value="মৃত্যু">⚱️ মৃত্যু নিবন্ধন (৫০০ টাকা)</option>
-                <option value="বিবাহ">💍 বিবাহ নিবন্ধন (৬০০ টাকা)</option>
-                <option value="শিক্ষাগত">📚 শিক্ষাগত সনদ (৪০০ টাকা)</option>
                 <option value="চরিত্র">✅ চরিত্র সনদ (৩০০ টাকা)</option>
               </select>
             </div>

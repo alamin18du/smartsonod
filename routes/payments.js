@@ -9,8 +9,6 @@ const router = express.Router();
 const CERTIFICATE_PRICES = {
   'জন্ম': 500,
   'মৃত্যু': 500,
-  'বিবাহ': 600,
-  'শিক্ষাগত': 400,
   'চরিত্র': 300
 };
 

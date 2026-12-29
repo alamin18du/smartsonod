@@ -4,7 +4,7 @@ const certificateSchema = new mongoose.Schema({
   userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
   certificateType: {
     type: String,
-    enum: ['জন্ম', 'মৃত্যু', 'বিবাহ', 'শিক্ষাগত', 'চরিত্র'],
+    enum: ['জন্ম', 'মৃত্যু', 'চরিত্র'],
     required: true
   },
   status: {

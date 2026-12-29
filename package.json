@@ -1,7 +1,7 @@
 {
   "name": "smartsonod",
   "version": "1.0.0",
-  "description": "সনদ সেবা ওয়েবসাইট - জন্ম, মৃত্যু, বিবাহ নিবন্ধন, শিক্ষাগত ও চরিত্র সনদ",
+  "description": "সনদ সেবা ওয়েবসাইট - জন্ম ও মৃত্যু নিবন্ধন এবং চরিত্র সনদ",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
