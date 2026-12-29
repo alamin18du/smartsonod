@@ -185,3 +185,19 @@ input:focus, textarea:focus, select:focus {
     gap: 1rem;
   }
 }
+
+/* Notice and footer */
+.notice {
+  background: #fef3c7;
+  color: #78350f;
+  text-align: center;
+  padding: 0.5rem 1rem;
+  font-weight: 600;
+}
+
+footer {
+  background: #333;
+  color: white;
+  text-align: center;
+  padding: 1.5rem 0;
+}

@@ -6,7 +6,8 @@ function Home() {
     <>
       <section className="hero">
         <div className="container">
-          <h1>🎉 SmartSonod - ডিজিটাল সনদ সেবা</h1>
+          <h1>SmartSonod - ডিজিটাল সনদ সেবা</h1>
+          <p><strong>ঢালজোড়া ইউনিয়ন পরিষদ, কালিয়াকৈর, গাজীপুর</strong></p>
           <p>আপনার সনদ আবেদন করুন এবং ডিজিটালভাবে পান</p>
           <div>
             <Link to="/register" className="btn btn-primary">নিবন্ধন করুন</Link>

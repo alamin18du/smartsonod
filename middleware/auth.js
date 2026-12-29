@@ -1,4 +1,5 @@
 const jwt = require('jsonwebtoken');
+const User = require('../models/User');
 
 const verifyToken = (req, res, next) => {
   const token = req.headers['authorization']?.split(' ')[1];
@@ -17,14 +18,17 @@ const verifyToken = (req, res, next) => {
 };
 
 const verifyAdmin = async (req, res, next) => {
-  const User = require('../models/User');
-  const user = await User.findById(req.user.id);
+  try {
+    const user = await User.findById(req.user.id);
 
-  if (user.role !== 'admin') {
-    return res.status(403).json({ error: 'অনুমোদন প্রয়োজন' });
+    if (!user || user.role !== 'admin') {
+      return res.status(403).json({ error: 'অনুমোদন প্রয়োজন' });
+    }
+
+    next();
+  } catch (error) {
+    next(error);
   }
-
-  next();
 };
 
 module.exports = { verifyToken, verifyAdmin };

@@ -7,11 +7,11 @@ const router = express.Router();
 
 // Register
 router.post('/register', [
-  body('fullName').notEmpty().withMessage('নাম প্রয়োজন'),
-  body('email').isEmail().withMessage('বৈধ ইমেইল প্রয়োজন'),
-  body('phone').notEmpty().withMessage('ফোন নম্বর প্রয়োজন'),
-  body('password').isLength({ min: 6 }).withMessage('পাসওয়ার্ড কমপক্ষে ৬ অক্ষর হতে হবে'),
-  body('nid').notEmpty().withMessage('জাতীয় পরিচয়পত্র নম্বর প্রয়োজন')
+  body('fullName').isString().notEmpty().withMessage('নাম প্রয়োজন'),
+  body('email').isString().isEmail().withMessage('বৈধ ইমেইল প্রয়োজন'),
+  body('phone').isString().notEmpty().withMessage('ফোন নম্বর প্রয়োজন'),
+  body('password').isString().isLength({ min: 6 }).withMessage('পাসওয়ার্ড কমপক্ষে ৬ অক্ষর হতে হবে'),
+  body('nid').isString().notEmpty().withMessage('জাতীয় পরিচয়পত্র নম্বর প্রয়োজন')
 ], async (req, res) => {
   try {
     const errors = validationResult(req);
@@ -22,7 +22,7 @@ router.post('/register', [
     const { fullName, email, phone, password, nid } = req.body;
 
     // Check if user exists
-    let user = await User.findOne({ $or: [{ email }, { nid }] });
+    let user = await User.findOne({ $or: [{ email: email.toLowerCase() }, { nid }] });
     if (user) {
       return res.status(400).json({ error: 'ব্যবহারকারী ইতিমধ্যে বিদ্যমান' });
     }
@@ -46,12 +46,16 @@ router.post('/register', [
 
 // Login
 router.post('/login', [
-  body('email').isEmail(),
-  body('password').notEmpty()
+  body('email').isString().isEmail(),
+  body('password').isString().notEmpty()
 ], async (req, res) => {
   try {
+    if (!validationResult(req).isEmpty()) {
+      return res.status(400).json({ error: 'অবৈধ ইমেইল বা পাসওয়ার্ড' });
+    }
+
     const { email, password } = req.body;
-    const user = await User.findOne({ email });
+    const user = await User.findOne({ email: email.toLowerCase() });
 
     if (!user || !await user.comparePassword(password)) {
       return res.status(401).json({ error: 'অবৈধ ইমেইল বা পাসওয়ার্ড' });

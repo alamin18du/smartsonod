@@ -18,14 +18,6 @@ function ApplyCertificate() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
-  const certificatePrices = {
-    'জন্ম': 500,
-    'মৃত্যু': 500,
-    'বিবাহ': 600,
-    'শিক্ষাগত': 400,
-    'চরিত্র': 300
-  };
-
   const handleChange = (e) => {
     setFormData({
       ...formData,
@@ -39,7 +31,7 @@ function ApplyCertificate() {
     setError('');
 
     try {
-      const response = await certificateAPI.apply(token, {
+      await certificateAPI.apply(token, {
         certificateType,
         data: formData
       });

@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const API_BASE_URL = 'http://localhost:5000/api';
+const API_BASE_URL = process.env.REACT_APP_API_URL || '/api';
 
 const authAPI = {
   register: (userData) => axios.post(`${API_BASE_URL}/auth/register`, userData),
@@ -16,7 +16,10 @@ const certificateAPI = {
     axios.get(`${API_BASE_URL}/certificates/my-certificates`, {
       headers: { 'Authorization': `Bearer ${token}` }
     }),
-  getCertificate: (id) => axios.get(`${API_BASE_URL}/certificates/${id}`)
+  getCertificate: (token, id) =>
+    axios.get(`${API_BASE_URL}/certificates/${id}`, {
+      headers: { 'Authorization': `Bearer ${token}` }
+    })
 };
 
 const paymentAPI = {

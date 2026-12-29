@@ -7,7 +7,7 @@ import Login from './pages/Login';
 import Dashboard from './pages/Dashboard';
 import ApplyCertificate from './pages/ApplyCertificate';
 import AdminPanel from './pages/AdminPanel';
-import './App.css';
+import Footer from './components/Footer';
 
 function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -31,6 +31,7 @@ function App() {
 
   return (
     <Router>
+      <div className="notice">পরীক্ষামূলক সংস্করণ – এখনো আসল আবেদন, NID বা পেমেন্ট গ্রহণ করা হচ্ছে না</div>
       <Navbar isAuthenticated={isAuthenticated} userRole={userRole} onLogout={handleLogout} />
       <Routes>
         <Route path="/" element={<Home />} />
@@ -40,6 +41,7 @@ function App() {
         <Route path="/apply-certificate" element={isAuthenticated ? <ApplyCertificate /> : <Navigate to="/login" />} />
         <Route path="/admin" element={isAuthenticated && userRole === 'admin' ? <AdminPanel /> : <Navigate to="/" />} />
       </Routes>
+      <Footer />
     </Router>
   );
 }
